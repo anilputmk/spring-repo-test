@@ -11,13 +11,13 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 **Description:** Turn the workspace into a git repo and snapshot everything currently on disk (including known-broken compile) so prep is recoverable. No remote.
 
 **Acceptance criteria:**
-- [ ] `git rev-parse --is-inside-work-tree` succeeds
-- [ ] At least one commit exists containing the current brownfield + spec/tasks docs
-- [ ] No remote configured unless you later ask
+- [x] `git rev-parse --is-inside-work-tree` succeeds
+- [x] At least one commit exists containing the current brownfield + spec/tasks docs
+- [x] No remote configured unless you later ask
 
 **Verification:**
-- [ ] Manual: `git status` clean (or only intentional untracked)
-- [ ] Manual: `git log -1 --oneline` shows the WIP commit
+- [x] Manual: `git status` clean (or only intentional untracked)
+- [x] Manual: `git log -1 --oneline` shows the WIP commit
 
 **Dependencies:** None (requires your explicit approval to run `git init` / commit)
 
@@ -34,12 +34,12 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 **Description:** Unblock `:compileKotlin`. Failure was `Could not find org.springframework.retry:spring-retry:.` (empty version). Pin a resolvable version (or BOM-managed coordinate) without changing retry *behavior* in application code.
 
 **Acceptance criteria:**
-- [ ] `./gradlew compileKotlin` succeeds
-- [ ] Planted retry settings in `application.yaml` / `OrderRepository` unchanged
+- [x] `./gradlew compileKotlin` succeeds
+- [x] Planted retry settings in `application.yaml` / `OrderRepository` unchanged
 
 **Verification:**
-- [ ] Build: `./gradlew compileKotlin`
-- [ ] Manual: diff shows no retry-policy “fix”
+- [x] Build: `./gradlew compileKotlin`
+- [x] Manual: diff shows no retry-policy “fix”
 
 **Dependencies:** Task 1
 
@@ -55,12 +55,12 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 **Description:** Repair test classpath / H2 context setup until unit tests are green. Do not weaken or remove the load-only failure mode.
 
 **Acceptance criteria:**
-- [ ] `./gradlew test` exits 0
-- [ ] No production change that removes `@Retryable` amplification or raises pool/`max_connections`
+- [x] `./gradlew test` exits 0
+- [x] No production change that removes `@Retryable` amplification or raises pool/`max_connections`
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Manual: spot-check `OrderRepository` retry annotations still present
+- [x] Tests pass: `./gradlew test`
+- [x] Manual: spot-check `OrderRepository` retry annotations still present
 
 **Dependencies:** Task 2
 
@@ -75,9 +75,9 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 
 ## Checkpoint: Foundation
 
-- [ ] Git repo with ≥1 commit
-- [ ] `./gradlew test` exits 0
-- [ ] Human review before Phase 2
+- [x] Git repo with ≥1 commit
+- [x] `./gradlew test` exits 0
+- [x] Human review before Phase 2
 
 ---
 
@@ -86,12 +86,12 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 **Description:** Start (or reuse) compose Postgres; wait until accepting connections; confirm hard cap.
 
 **Acceptance criteria:**
-- [ ] `docker compose -f ops/docker-compose.yml ps` shows postgres healthy/running
-- [ ] `SHOW max_connections;` returns `15`
-- [ ] `ops/docker-compose.yml` command cap unchanged
+- [x] `docker compose -f ops/docker-compose.yml ps` shows postgres healthy/running
+- [x] `SHOW max_connections;` returns `15`
+- [x] `ops/docker-compose.yml` command cap unchanged
 
 **Verification:**
-- [ ] Manual: compose up + `psql` show command
+- [x] Manual: compose up + `psql` show command
 
 **Dependencies:** Task 3 (can theoretically run earlier, but ordered after foundation per plan)
 
@@ -107,12 +107,12 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 **Description:** Run the service against Docker Postgres; confirm a single-request happy path works when idle.
 
 **Acceptance criteria:**
-- [ ] `./gradlew bootRun` stays up
-- [ ] `curl`/`http` to `http://127.0.0.1:8080/orders/1` returns 200 JSON
+- [x] `./gradlew bootRun` stays up
+- [x] `curl`/`http` to `http://127.0.0.1:8080/orders/1` returns 200 JSON
 
 **Verification:**
-- [ ] Manual check: smoke response body has order fields
-- [ ] Manual: app log shows no fatal datasource errors on startup
+- [x] Manual check: smoke response body has order fields
+- [x] Manual: app log shows no fatal datasource errors on startup
 
 **Dependencies:** Task 4
 
@@ -128,13 +128,13 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 **Description:** Execute `python3 load/orders-lookup.py --out load/results-before.json` against the running app. Input 1 is proven only when this **fails** the p99 budget.
 
 **Acceptance criteria:**
-- [ ] Script exit code is non-zero
-- [ ] `load/results-before.json` exists with `latency_ms.p99` **> 500**
-- [ ] `max_connections` still 15 after the run
+- [x] Script exit code is non-zero
+- [x] `load/results-before.json` exists with `latency_ms.p99` **> 500**
+- [x] `max_connections` still 15 after the run
 
 **Verification:**
-- [ ] Manual: inspect JSON `pass: false` and p99 value
-- [ ] Manual: re-check `SHOW max_connections;`
+- [x] Manual: inspect JSON `pass: false` and p99 value
+- [x] Manual: re-check `SHOW max_connections;`
 
 **Dependencies:** Task 5
 
@@ -148,9 +148,9 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 
 ## Checkpoint: Input-1 proven
 
-- [ ] p99 miss documented in `load/results-before.json`
-- [ ] Hard cap still 15
-- [ ] Human review before freeze commit
+- [x] p99 miss documented in `load/results-before.json`
+- [x] Hard cap still 15
+- [x] Human review before freeze commit
 
 ---
 
@@ -159,13 +159,13 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 **Description:** Create a clear local commit marking Input 1 ready (flawed + proven). Still no remote. Still no fix.
 
 **Acceptance criteria:**
-- [ ] New commit includes proven tree + `load/results-before.json` (if you want results tracked) + any allowed load-script knobs
-- [ ] Working tree clean for tracked files
-- [ ] No fix to retry/pool/`max_connections` in that commit
+- [x] New commit includes proven tree + `load/results-before.json` (if you want results tracked) + any allowed load-script knobs
+- [x] Working tree clean for tracked files
+- [x] No fix to retry/pool/`max_connections` in that commit
 
 **Verification:**
-- [ ] Manual: `git log -2 --oneline`
-- [ ] Manual: `git show --stat` reviewed with you before/at commit time
+- [x] Manual: `git log -2 --oneline`
+- [x] Manual: `git show --stat` reviewed with you before/at commit time
 
 **Dependencies:** Task 6 + checkpoint approval
 
@@ -178,8 +178,8 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 
 ## Checkpoint: Cycle A complete
 
-- [ ] All success criteria in `spec/SPEC-input1-prep.md` met
-- [ ] Stop — do not start Cycle C (fix) without a new approved plan
+- [x] All success criteria in `spec/SPEC-input1-prep.md` met
+- [x] Stop — do not start Cycle C (fix) without a new approved plan
 
 ---
 

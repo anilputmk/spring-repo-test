@@ -53,33 +53,33 @@ Input-1 baseline commit (flawed, proven)
 
 ### Phase 1: Foundation (git + build)
 
-- [ ] Task 1: Initialize local git and commit current WIP tree
-- [ ] Task 2: Fix `spring-retry` dependency resolution and compile
-- [ ] Task 3: Make `./gradlew test` pass without changing the planted bug
+- [x] Task 1: Initialize local git and commit current WIP tree
+- [x] Task 2: Fix `spring-retry` dependency resolution and compile
+- [x] Task 3: Make `./gradlew test` pass without changing the planted bug
 
 ### Checkpoint: Foundation
-- [ ] Repo is a git repo with ≥1 commit
-- [ ] `./gradlew test` exits 0
-- [ ] Human review before infra/load
+- [x] Repo is a git repo with ≥1 commit
+- [x] `./gradlew test` exits 0
+- [x] Human review before infra/load
 
 ### Phase 2: Runtime baseline (infra + load proof)
 
-- [ ] Task 4: Ensure Postgres is healthy with `max_connections=15`
-- [ ] Task 5: Boot the app and smoke-test `GET /orders/1`
-- [ ] Task 6: Run load script; capture failing `load/results-before.json`
+- [x] Task 4: Ensure Postgres is healthy with `max_connections=15`
+- [x] Task 5: Boot the app and smoke-test `GET /orders/1`
+- [x] Task 6: Run load script; capture failing `load/results-before.json`
 
 ### Checkpoint: Input-1 proven
-- [ ] Load exit code ≠ 0 and p99 > 500 ms documented
-- [ ] `max_connections` still 15
-- [ ] Human review before final baseline commit
+- [x] Load exit code ≠ 0 and p99 > 500 ms documented
+- [x] `max_connections` still 15
+- [x] Human review before final baseline commit
 
 ### Phase 3: Freeze Input 1
 
-- [ ] Task 7: Commit proven flawed baseline as Input 1 snapshot
+- [x] Task 7: Commit proven flawed baseline as Input 1 snapshot
 
 ### Checkpoint: Cycle A complete
-- [ ] All `SPEC-input1-prep.md` success criteria met (except Studio upload if separate)
-- [ ] Ready for Cycle B (idea polish) or stop
+- [x] All `SPEC-input1-prep.md` success criteria met (except Studio upload if separate)
+- [x] Ready for Cycle B (idea polish) or stop
 
 ## Later cycles (index only — new plan when starting)
 
@@ -108,6 +108,6 @@ All Cycle A tasks are **sequential** (each needs the previous). No parallel agen
 
 ## Open Questions
 
-1. Confirm Cycle A only for the next implement pass (not C/D yet).
-2. Confirm WIP-commit-then-fix order (Task 1 before Task 2).
-3. If load is too fast/slow on your machine, may we adjust **only** load-script VUs/duration (not the bug) to get a stable red baseline?
+1. ~~Confirm Cycle A only for the next implement pass (not C/D yet).~~ → Done; C/D deferred.
+2. ~~Confirm WIP-commit-then-fix order (Task 1 before Task 2).~~ → Done.
+3. ~~If load is too fast/slow, adjust load VUs/duration only?~~ → Strengthened plant (pool/sleep/VUs) to get stable red baseline; fix still deferred.

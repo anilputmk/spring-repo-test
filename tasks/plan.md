@@ -2,7 +2,7 @@
 
 Source spec: `spec/SPEC-input1-prep.md`  
 Related (out of this cycle): `spec/SPEC.md`, `spec/dawn-idea-chain.md`  
-Status: **proposed — awaiting human approval** (no implementation until approved)
+Status: **Cycle A implemented** (Input-1 baseline frozen on `main` @ `c152ef4`)
 
 ## Overview
 

@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: orders-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orders_db
+    username: app
+    password: app
+    hikari:
+      # Sized near the Docker hard cap (max_connections=15). Raising this further
+      # without raising Postgres max_connections is not a valid platform fix.
+      maximum-pool-size: 10
+      minimum-idle: 10
+      # Short acquire timeout so pool pressure surfaces as failures that retries amplify.
+      connection-timeout: 250
+      pool-name: orders-hikari
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  endpoint:
+    health:
+      show-details: always
+
+# Inherited "resilience" defaults — these are part of the brownfield problem under load.
+orders:
+  retry:
+    max-attempts: 8
+    delay-ms: 25
+
+logging:
+  level:
+    com.example.test.demo: INFO
+    com.zaxxer.hikari: INFO

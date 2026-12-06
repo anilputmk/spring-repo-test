@@ -1,0 +1,12 @@
+# docker-compose.yml
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: orders_db
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5432:5432"
+    # Hard cap: only 15 total connections allowed (leaves ~10 for app + a few for psql debugging)
+    command: ["postgres", "-c", "max_connections=15"]

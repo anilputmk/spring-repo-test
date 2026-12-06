@@ -26,8 +26,9 @@ docker compose -f ops/docker-compose.yml exec postgres psql -U app -d orders_db 
 # 3. Smoke (should be fast when idle)
 curl -s http://127.0.0.1:8080/orders/1 | python3 -m json.tool
 
-# 4. Load baseline (expected FAIL on Input 1)
+# 4. Load baseline (expected FAIL on Input 1: p99 > 500ms)
 python3 load/orders-lookup.py --out load/results-before.json
+# defaults: 40 VUs, 45s, p99 budget 500ms
 ```
 
 ## Useful paths

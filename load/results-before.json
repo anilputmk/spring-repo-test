@@ -1,0 +1,18 @@
+{
+  "total_requests": 1295,
+  "errors": 389,
+  "error_rate": 0.3004,
+  "duration_sec": 46.61,
+  "vus": 40,
+  "latency_ms": {
+    "mean": 1414.98,
+    "p50": 1022.19,
+    "p95": 2244.72,
+    "p99": 2435.27
+  },
+  "budgets": {
+    "p99_ms": 500.0,
+    "error_rate": 0.01
+  },
+  "pass": false
+}

@@ -1,6 +1,6 @@
 # Spec: Dawn Input-1 Brownfield Prep — V1
 
-Status: **proposed — awaiting human approval**  
+Status: **implemented** (Cycle A complete — flawed baseline proven)  
 Related: `spec/SPEC.md` (original demo vision), `spec/dawn-idea-chain.md` (Studio idea chain)
 
 ## Objective

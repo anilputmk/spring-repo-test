@@ -6,11 +6,12 @@ spring:
     username: app
     password: app
     hikari:
-      # Sized near the Docker hard cap (max_connections=15). Raising this further
-      # without raising Postgres max_connections is not a valid platform fix.
-      maximum-pool-size: 10
-      minimum-idle: 10
-      # Short acquire timeout so pool pressure surfaces as failures that retries amplify.
+      # Sized under the Docker hard cap (max_connections=15). Raising toward/past
+      # the cap without raising Postgres max_connections is not a valid platform fix.
+      # Small pool + short acquire timeout makes moderate concurrency queue; retries amplify it.
+      maximum-pool-size: 4
+      minimum-idle: 4
+      # Hikari enforces a minimum of 250ms; keep it at the floor so acquire fails fast under load.
       connection-timeout: 250
       pool-name: orders-hikari
   sql:

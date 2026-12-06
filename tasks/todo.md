@@ -2,8 +2,7 @@
 
 Source plan: `tasks/plan.md`  
 Source spec: `spec/SPEC-input1-prep.md`  
-Status: **proposed — awaiting human approval**  
-Do not start implementation until this list is approved.
+Status: **Cycle A complete** (implemented 2026-12-06)
 
 ---
 

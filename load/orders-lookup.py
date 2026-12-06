@@ -59,7 +59,7 @@ def percentile(sorted_values: list[float], p: float) -> float:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Load-test GET /orders/{id} and check p99 budget")
     parser.add_argument("--base-url", default="http://127.0.0.1:8080")
-    parser.add_argument("--vus", type=int, default=20, help="concurrent workers")
+    parser.add_argument("--vus", type=int, default=40, help="concurrent workers")
     parser.add_argument("--duration-sec", type=int, default=45)
     parser.add_argument("--max-order-id", type=int, default=500)
     parser.add_argument("--p99-budget-ms", type=float, default=500.0)

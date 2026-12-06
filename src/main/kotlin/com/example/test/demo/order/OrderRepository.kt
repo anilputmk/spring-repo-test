@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.retry.annotation.Backoff
 import org.springframework.retry.annotation.Retryable
 import org.springframework.stereotype.Repository
+import org.springframework.transaction.annotation.Transactional
 import java.sql.SQLException
 import java.sql.SQLTransientConnectionException
 
@@ -19,6 +20,7 @@ class OrderRepository(
 	 * Under pool pressure these retries amplify waiters and destroy p99.
 	 * (Do not "fix" this during Input-1 preparation — that is the recording task.)
 	 */
+	@Transactional(readOnly = true)
 	@Retryable(
 		retryFor = [
 			SQLException::class,
@@ -31,6 +33,12 @@ class OrderRepository(
 	)
 	fun findById(id: Long): Order? {
 		meterRegistry.counter("orders.lookup.attempts").increment()
+		// Hold the transactional pool connection briefly so moderate concurrency
+		// contends on Hikari. Combined with aggressive retries this is the load-only p99 failure.
+		jdbcClient
+			.sql("SELECT (pg_sleep(0.2) IS NULL)")
+			.query { rs, _ -> rs.getBoolean(1) }
+			.single()
 		return jdbcClient
 			.sql(
 				"""

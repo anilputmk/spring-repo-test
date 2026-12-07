@@ -46,3 +46,55 @@ A less experienced engineer will treat this as a basic latency tune: enlarge the
 - **Supporting:** Docker Desktop, DataGrip/pgAdmin, terminal load script (Python; optional k6)  
 - **Chain:** Start of a chain  
 - **Inputs / outputs:** as previously drafted (Input 1 ZIP brownfield + Input 2 `PLATFORM_RULES.md`; Output 1 fixed ZIP + DIAGNOSIS + results-after)
+
+---
+
+## Workflow 1 of 4: Phases (paste)
+
+1. Bring the inherited service up and show the problem is real. Start Postgres from `ops/docker-compose.yml`, check `SHOW max_connections` is still 15, run the app, hit `GET /orders/1` once (that should be fine), then run `python3 load/orders-lookup.py`. I expect a fail against the 500 ms p99 budget — same ballpark as `load/results-before.json` already in the zip. Also note that `./gradlew test` is green so this isn’t something unit tests catch.
+
+2. Split the three guesses using what phase 1 produced. With the red load numbers in hand I check Hikari/Actuator for acquire waits, run `EXPLAIN (ANALYZE, BUFFERS)` on the primary `orders` lookup, and look at retry attempt counts vs request counts while load is running. I also peek at `/orders/reports/search` so I don’t get pulled into the slow report path by mistake — that endpoint isn’t what the load script hits.
+
+3. Decide under the platform rules. Phase 2 should leave me with enough evidence to pick one cause. `docs/PLATFORM_RULES.md` already kills “just raise max_connections” and “make the pool huge.” I write down which option I’m taking and why the other two don’t fit the timings.
+
+4. Change the code/config for that decision only. Edits land in the retry / acquire path (and related yaml if needed). I don’t touch the Docker `max_connections=15` line.
+
+5. Prove it and package the handover. Re-run the same load script, save `load/results-after.json`, confirm p99 ≤ 500 ms and errors ≤ 1%, re-check max_connections is still 15, write `docs/DIAGNOSIS.md` with what I ruled out, and zip the tree as Output 1.
+
+---
+
+## Workflow 2 of 4: Rising complexity (paste)
+
+Phase 1 is mostly setup and a blunt metric: either the load gate fails or it doesn’t. Phase 2 is where it gets messy — three causes look similar if you only stare at wall-clock latency, and the slow report endpoint is sitting there as a distraction. Phase 3 is the hard part: the obvious “fix” (bigger pool / higher max_connections) is off the table, so I have to pick a smaller change that actually matches the evidence. Phase 4 is a narrow edit, but it has to be the right edit or phase 5 stays red. Phase 5 ties it back to the stakeholder gate with before/after numbers, not vibes.
+
+---
+
+## Workflow 3 of 4: Constraints and decisions (paste)
+
+Constraints I’m stuck with:
+- Postgres `max_connections=15` in Docker — not allowed to raise it for this task.
+- Keep Hikari under that ceiling so `psql`/admin still has room.
+- Same load script and same budgets: p99 ≤ 500 ms, error rate ≤ 1%. No cheating by dropping VUs or deleting the assert.
+- Order JSON for existing IDs has to stay the same.
+- Platform lead rejects “we raised the DB limit” as a solution (`docs/PLATFORM_RULES.md`).
+
+Decisions those force:
+- Whether the bottleneck is pool sizing, the primary SQL plan, or retries piling on during acquire timeouts — I time all three before I touch a fix.
+- If pool pressure shows up, do I enlarge the pool (blocked / wrong under the cap) or stop amplifying waiters via retry policy.
+- Whether to chase `/orders/reports/search` with indexes — only if EXPLAIN says the hot path is actually that query (spoiler: the load script doesn’t call it).
+- How aggressive retries are allowed to stay after the fix so we don’t throw away real transient handling just to green the load run.
+
+---
+
+## Workflow 4 of 4: Changes to your files (paste)
+
+Input 1 is the flawed repo zip. I’m not rewriting it from scratch — I’m patching the live tree and exporting that as Output 1.
+
+Expect material changes roughly like:
+- `OrderRepository` / retry annotations (and maybe related Spring Retry config): stop the broad multi-attempt retry behavior that’s multiplying load under pool wait. Exact edit depends on what phase 2 shows, but this is the main code touch.
+- `src/main/resources/application.yaml`: only if acquire/retry settings need to match the decision (not a silent raise of `max_connections`).
+- `ops/docker-compose.yml`: **no** change to `max_connections=15`.
+- New `docs/DIAGNOSIS.md`: what I measured, what I threw out, what I shipped.
+- New `load/results-after.json`: post-fix load run. Keep `load/results-before.json` as the baseline that was already in the input.
+- `README.md`: short note on how to re-run before/after.
+- Input 2 (`docs/PLATFORM_RULES.md`): read-only; I don’t rewrite the rules to make a bad fix look allowed.

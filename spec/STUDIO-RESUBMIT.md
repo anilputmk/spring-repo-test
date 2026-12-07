@@ -30,6 +30,18 @@ A less experienced engineer will treat this as a basic latency tune: enlarge the
 
 ---
 
+## Starting input (paste)
+
+I am starting from a brownfield Orders API repo that I prepared before recording (self-built / synthetic service, will upload as input 1, and the Docker compose hard-cap as input 2). It is not a blank Spring project. App boots, unit tests are green, single curl to GET /orders/1 looks fine, but under the checked-in load script p99 is already failing (~2435 ms vs 500 ms budget) with Postgres max_connections fixed at 15. That is the right start because the bug is already there and quiet — recording is only for diagnosing which of the three causes it is, fixing under that hard limit, and proving with the same load run. I am not building the broken service on camera.
+
+---
+
+## Chain vision (paste)
+
+After this, next task can take the fixed service and look at duplicate side-effects if retries still hit a slow payment/timeout path. Another follow-up can turn the same p99 check into a CI release gate so PRs fail when latency comes back. Later we can also add a second environment or tighten the load profile once the first gate is stable.
+
+---
+
 ## Inputs / outputs (portal rows — no docs/ files)
 
 | Number | File type | Description |

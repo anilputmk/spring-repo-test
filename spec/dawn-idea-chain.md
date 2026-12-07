@@ -24,7 +24,7 @@ Think-ahead: each task leaves a runnable service + evidence the next task can im
 
 **Domain:** Backend performance / reliability on an inherited Spring Boot (Kotlin) Orders service with Postgres.
 
-**Goal:** As the on-call backend engineer for the warehouse Orders API, take the inherited `orders-api-brownfield` service that **misses its p99 ≤ 500 ms** budget under the checked-in k6 profile (`20 VUs`, `45 s`, `GET /orders/{id}`), while Postgres is hard-capped at **`max_connections=15`** (Docker). Decide among competing causes — **Hikari pool too small**, **slow primary query**, or **retry amplification under pool wait** — apply a fix that does **not** raise `max_connections`, and hand over: updated service sources, before/after k6 summaries, and a short diagnosis note naming the ruled-out options. Stakeholder: platform lead who will reject any PR that only raises DB or pool limits.
+**Goal:** See paste-ready text in `spec/STUDIO-RESUBMIT.md` (resubmit after “not complex enough”). Short form: inherited Orders API stays unit-test green but misses p99 ≤ **500 ms** under 40 VUs / 45 s (baseline p99 ≈ **2435 ms**) with Postgres **`max_connections=15` immutable**. On camera: reproduce → build/time three candidates (pool vs plan vs retry storm) → fix without raising the cap → same load script must pass; hand over fixed tree, `DIAGNOSIS.md`, `results-after.json`.
 
 ## Apps
 

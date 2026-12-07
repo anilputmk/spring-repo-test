@@ -1,5 +1,8 @@
-package com.example.test.demo.order
+package com.example.test.demo.order.service
 
+import com.example.test.demo.order.model.OrderResponse
+import com.example.test.demo.order.model.SlowReportResponse
+import com.example.test.demo.order.repository.OrderRepository
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException

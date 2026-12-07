@@ -51,7 +51,7 @@ python3 load/orders-lookup.py --out load/results-before.json
 ```
 spec/                 → SPEC.md, dawn-idea-chain.md, this prep spec
 ops/                  → docker-compose (hard cap)
-src/main/kotlin/...   → flawed Orders API
+src/main/kotlin/.../order/{api/controller,model,service,repository} → flawed Orders API by layer
 src/test/...          → green unit/context tests (H2)
 load/                 → orders-lookup.py (+ optional .js)
 docs/PLATFORM_RULES.md

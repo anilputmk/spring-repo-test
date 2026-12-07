@@ -92,7 +92,7 @@ This workspace (`spring-test-demo`) **is** Input 1 once baseline FAIL is proven:
 |---|---|
 | `ops/docker-compose.yml` | Postgres 16; **`max_connections=15`** hard cap (must not be “fixed”) |
 | `build.gradle.kts`, `src/main/kotlin/...` | Spring Boot 4 / Kotlin app that boots |
-| `src/main/kotlin/.../order/*` | `GET /orders/{id}` + JDBC repo with **aggressive `@Retryable`** (load-only failure) |
+| `src/main/kotlin/.../order/{api/controller,service,repository,model}` | `GET /orders/{id}` + JDBC repo with **aggressive `@Retryable`** (load-only failure) |
 | `GET /orders/reports/search` | Unindexed `LIKE` report — **red herring** for EXPLAIN |
 | `src/main/resources/application.yaml` | Hikari `maximum-pool-size: 10`, `connection-timeout: 250ms`, retry 8× / 25ms |
 | `schema.sql`, `data.sql` | Synthetic orders + events (no PII) |

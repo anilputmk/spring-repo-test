@@ -1,5 +1,8 @@
-package com.example.test.demo.order
+package com.example.test.demo.order.api.controller
 
+import com.example.test.demo.order.model.OrderResponse
+import com.example.test.demo.order.model.SlowReportResponse
+import com.example.test.demo.order.service.OrderService
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping

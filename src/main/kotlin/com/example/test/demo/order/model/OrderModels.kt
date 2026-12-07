@@ -1,4 +1,4 @@
-package com.example.test.demo.order
+package com.example.test.demo.order.model
 
 import java.time.Instant
 

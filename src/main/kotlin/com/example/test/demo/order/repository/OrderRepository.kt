@@ -1,5 +1,6 @@
-package com.example.test.demo.order
+package com.example.test.demo.order.repository
 
+import com.example.test.demo.order.model.Order
 import io.micrometer.core.instrument.MeterRegistry
 import org.springframework.dao.TransientDataAccessException
 import org.springframework.jdbc.core.simple.JdbcClient

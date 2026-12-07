@@ -69,8 +69,10 @@ ops/
   docker-compose.yml          # Postgres max_connections=15 (immutable hard limit)
 src/main/kotlin/.../
   DemoApplication.kt
-  order/                      # HTTP + service + repository for order lookup
-  config/                     # DataSource / Hikari / Retry config (bug + fix live here)
+  order/api/controller/       # HTTP controllers
+  order/model/                # DTOs / domain records
+  order/service/              # Application services
+  order/repository/           # JDBC + planted retry path
 src/main/resources/
   application.yaml            # Hikari sizing, timeouts, retry settings
   schema.sql / data.sql       # Seed orders + optional slow-path table

@@ -38,3 +38,5 @@ out/
 
 ### Kotlin ###
 .kotlin
+load/results-before.json
+load/results-after.json

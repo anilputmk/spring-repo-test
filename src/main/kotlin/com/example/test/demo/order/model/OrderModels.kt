@@ -1,14 +1,7 @@
 package com.example.test.demo.order.model
 
+import com.example.test.demo.order.entity.Order
 import java.time.Instant
-
-data class Order(
-	val id: Long,
-	val customerCode: String,
-	val status: String,
-	val totalCents: Long,
-	val createdAt: Instant,
-)
 
 data class OrderResponse(
 	val id: Long,
@@ -19,7 +12,7 @@ data class OrderResponse(
 ) {
 	companion object {
 		fun from(order: Order) = OrderResponse(
-			id = order.id,
+			id = requireNotNull(order.id) { "Persisted Order must have a non-null id" },
 			customerCode = order.customerCode,
 			status = order.status,
 			totalCents = order.totalCents,

@@ -110,16 +110,16 @@ Status: **Proposed — awaiting human approval**
 **Description:** Replace the hand-rolled `JdbcClient`-based `OrderRepository` class with `interface OrderRepository : JpaRepository<Order, Long>`. Move `@Transactional(readOnly = true)` and the `orders.lookup.attempts` Micrometer counter into `OrderService.findById` using `findByIdOrNull(id)`. Remove the duplicate non-entity `data class Order` from `OrderModels.kt`, update `OrderResponse.from` to accept `order.entity.Order`, and add `@DataJpaTest` + updated unit test coverage.
 
 **Acceptance criteria:**
-- [ ] `OrderRepository` is `interface OrderRepository : JpaRepository<Order, Long>` with zero `JdbcClient` or `MeterRegistry` usage in `order/repository/`
-- [ ] `OrderModels.kt` contains only DTOs (`OrderResponse`, `SlowReportResponse`); `OrderResponse.from(order: Order)` maps from `order.entity.Order`
-- [ ] `OrderService.findById` is `@Transactional(readOnly = true)`, increments `orders.lookup.attempts`, calls `orderRepository.findByIdOrNull(id)`, and throws 404 `ResponseStatusException` when absent
-- [ ] `OrderRepositoryTest` (`@DataJpaTest`) verifies `findById` found & missing cases, and `OrderResponseTest` passes against `order.entity.Order`
+- [x] `OrderRepository` is `interface OrderRepository : JpaRepository<Order, Long>` with zero `JdbcClient` or `MeterRegistry` usage in `order/repository/`
+- [x] `OrderModels.kt` contains only DTOs (`OrderResponse`, `SlowReportResponse`); `OrderResponse.from(order: Order)` maps from `order.entity.Order`
+- [x] `OrderService.findById` is `@Transactional(readOnly = true)`, increments `orders.lookup.attempts`, calls `orderRepository.findByIdOrNull(id)`, and throws 404 `ResponseStatusException` when absent
+- [x] `OrderRepositoryTest` (`@DataJpaTest`) verifies `findById` found & missing cases, and `OrderResponseTest` passes against `order.entity.Order`
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
-- [ ] Manual check: grep confirms zero `JdbcClient` imports remain in `src/main`
-- [ ] Git commit: atomic commit for Task 4 after green test run
+- [x] Tests pass: `./gradlew test`
+- [x] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
+- [x] Manual check: grep confirms zero `JdbcClient` imports remain in `src/main`
+- [x] Git commit: atomic commit for Task 4 after green test run
 
 **Dependencies:** Task 3
 
@@ -136,9 +136,9 @@ Status: **Proposed — awaiting human approval**
 
 ## Checkpoint 2: Repositories & Service
 
-- [ ] Both `OrderRepository` and `OrderEventRepository` are standard Spring Data `JpaRepository` interfaces
-- [ ] Zero `JdbcClient` usage remains in `src/main`
-- [ ] All unit & `@DataJpaTest` suites pass; Tasks 3 and 4 committed cleanly
+- [x] Both `OrderRepository` and `OrderEventRepository` are standard Spring Data `JpaRepository` interfaces
+- [x] Zero `JdbcClient` usage remains in `src/main`
+- [x] All unit & `@DataJpaTest` suites pass; Tasks 3 and 4 committed cleanly
 
 ---
 

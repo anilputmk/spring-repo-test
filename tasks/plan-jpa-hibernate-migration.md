@@ -60,12 +60,12 @@ Detailed acceptance criteria, verification commands, and commit steps are record
 
 ### Phase 2: Standard Spring Data JPA Repositories & Service Layer
 - [x] Task 3: Add `OrderEventRepository` (`JpaRepository`) and migrate `OrderService.slowReport` off `JdbcClient`
-- [ ] Task 4: Convert `OrderRepository` to `JpaRepository<Order, Long>`, move metrics/transactions to `OrderService`, and remove legacy `Order` DTO
+- [x] Task 4: Convert `OrderRepository` to `JpaRepository<Order, Long>`, move metrics/transactions to `OrderService`, and remove legacy `Order` DTO
 
 ### Checkpoint 2: Repositories & Service
-- [ ] Zero `JdbcClient` references remain in production code
-- [ ] `@DataJpaTest` passes for both repositories and `OrderResponseTest` passes
-- [ ] Tasks 3 and 4 each landed as separate green git commits
+- [x] Zero `JdbcClient` references remain in production code
+- [x] `@DataJpaTest` passes for both repositories and `OrderResponseTest` passes
+- [x] Tasks 3 and 4 each landed as separate green git commits
 
 ### Phase 3: Integration Tests, Legacy SQL Cleanup & Live Postgres Load Verification
 - [ ] Task 5: Add `@SpringBootTest` + MockMvc integration tests for `/orders/{id}`, `/orders/reports/search`, and `orders.lookup.attempts` metric

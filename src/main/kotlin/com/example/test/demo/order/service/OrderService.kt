@@ -4,7 +4,9 @@ import com.example.test.demo.order.model.OrderResponse
 import com.example.test.demo.order.model.SlowReportResponse
 import com.example.test.demo.order.repository.OrderEventRepository
 import com.example.test.demo.order.repository.OrderRepository
+import io.micrometer.core.instrument.MeterRegistry
 import org.springframework.data.domain.PageRequest
+import org.springframework.data.repository.findByIdOrNull
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -14,9 +16,12 @@ import org.springframework.web.server.ResponseStatusException
 class OrderService(
 	private val orderRepository: OrderRepository,
 	private val orderEventRepository: OrderEventRepository,
+	private val meterRegistry: MeterRegistry,
 ) {
+	@Transactional(readOnly = true)
 	fun findById(id: Long): OrderResponse {
-		val order = orderRepository.findById(id)
+		meterRegistry.counter("orders.lookup.attempts").increment()
+		val order = orderRepository.findByIdOrNull(id)
 			?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "order $id not found")
 		return OrderResponse.from(order)
 	}

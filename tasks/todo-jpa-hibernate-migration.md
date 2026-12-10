@@ -47,15 +47,15 @@ Status: **Proposed — awaiting human approval**
 **Description:** Replace `spring-boot-starter-data-jdbc` (and its test starter) with `spring-boot-starter-data-jpa` and `spring-boot-starter-data-jpa-test`, enable `kotlin("plugin.jpa")` and `allOpen` for JPA annotations, configure `spring.jpa` in `application.yaml` (`hibernate.ddl-auto: validate`, `open-in-view: false`, UTC JDBC timezone), and introduce Hibernate-safe `@Entity` classes `Order` and `OrderEvent` (with `@ManyToOne(fetch = FetchType.LAZY)`). Prove schema validation and entity persistence via a `@DataJpaTest` slice test.
 
 **Acceptance criteria:**
-- [ ] `build.gradle.kts` removes `spring-boot-starter-data-jdbc` / `-test`, adds `spring-boot-starter-data-jpa` / `-test`, and configures `kotlin("plugin.jpa")` + `allOpen` (`@Entity`, `@MappedSuperclass`, `@Embeddable`)
-- [ ] `application.yaml` sets `spring.jpa.hibernate.ddl-auto: validate`, `spring.jpa.open-in-view: false`, and `spring.jpa.properties.hibernate.jdbc.time_zone: UTC`
-- [ ] `Order` and `OrderEvent` under `order/entity/` are regular Kotlin classes (not `data class`) with explicit `@Table`, `@Id`, `@GeneratedValue(strategy = GenerationType.IDENTITY)`, `@Column`, and `@ManyToOne(fetch = FetchType.LAZY)` mappings
-- [ ] `@DataJpaTest` (`OrderEntityMappingTest`) validates entity mappings against Flyway V1 on H2 and persists/reloads an `Order` with an associated `OrderEvent`
+- [x] `build.gradle.kts` removes `spring-boot-starter-data-jdbc` / `-test`, adds `spring-boot-starter-data-jpa` / `-test`, and configures `kotlin("plugin.jpa")` + `allOpen` (`@Entity`, `@MappedSuperclass`, `@Embeddable`)
+- [x] `application.yaml` sets `spring.jpa.hibernate.ddl-auto: validate`, `spring.jpa.open-in-view: false`, and `spring.jpa.properties.hibernate.jdbc.time_zone: UTC`
+- [x] `Order` and `OrderEvent` under `order/entity/` are regular Kotlin classes (not `data class`) with explicit `@Table`, `@Id`, `@GeneratedValue(strategy = GenerationType.IDENTITY)`, `@Column`, and `@ManyToOne(fetch = FetchType.LAZY)` mappings
+- [x] `@DataJpaTest` (`OrderEntityMappingTest`) validates entity mappings against Flyway V1 on H2 and persists/reloads an `Order` with an associated `OrderEvent`
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
-- [ ] Git commit: atomic commit for Task 2 after green test run
+- [x] Tests pass: `./gradlew test`
+- [x] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
+- [x] Git commit: atomic commit for Task 2 after green test run
 
 **Dependencies:** Task 1
 
@@ -72,9 +72,9 @@ Status: **Proposed — awaiting human approval**
 
 ## Checkpoint 1: Foundation
 
-- [ ] Flyway V1 runs cleanly on H2 and Hibernate `ddl-auto: validate` passes
-- [ ] Tasks 1 and 2 committed individually with green `./gradlew test`
-- [ ] Hikari pool settings and `ops/docker-compose.yml` unchanged
+- [x] Flyway V1 runs cleanly on H2 and Hibernate `ddl-auto: validate` passes
+- [x] Tasks 1 and 2 committed individually with green `./gradlew test`
+- [x] Hikari pool settings and `ops/docker-compose.yml` unchanged
 
 ---
 

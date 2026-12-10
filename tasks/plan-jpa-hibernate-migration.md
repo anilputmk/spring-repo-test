@@ -51,12 +51,12 @@ Detailed acceptance criteria, verification commands, and commit steps are record
 
 ### Phase 1: Foundation (Flyway + JPA/Hibernate Entities)
 - [x] Task 1: Add Flyway migrations (`V1` schema + `V2` seed) and disable `spring.sql.init` (legacy SQL retained until cleanup)
-- [ ] Task 2: Switch starter to Spring Data JPA / Hibernate, configure Kotlin JPA/allOpen, and add `Order` & `OrderEvent` entities
+- [x] Task 2: Switch starter to Spring Data JPA / Hibernate, configure Kotlin JPA/allOpen, and add `Order` & `OrderEvent` entities
 
 ### Checkpoint 1: Foundation
-- [ ] `./gradlew test` passes (Flyway V1 runs on H2 and Hibernate `ddl-auto: validate` succeeds)
-- [ ] Tasks 1 and 2 each landed as separate green git commits
-- [ ] Review before repository migration
+- [x] `./gradlew test` passes (Flyway V1 runs on H2 and Hibernate `ddl-auto: validate` succeeds)
+- [x] Tasks 1 and 2 each landed as separate green git commits
+- [x] Review before repository migration
 
 ### Phase 2: Standard Spring Data JPA Repositories & Service Layer
 - [ ] Task 3: Add `OrderEventRepository` (`JpaRepository`) and migrate `OrderService.slowReport` off `JdbcClient`

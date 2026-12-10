@@ -35,42 +35,4 @@ class OrderRepository(
 			.optional()
 			.orElse(null)
 	}
-
-	fun countEventsMatching(needle: String): SlowReportRow {
-		val started = System.nanoTime()
-		val count = jdbcClient
-			.sql(
-				"""
-				SELECT COUNT(*) AS cnt
-				FROM order_events
-				WHERE payload LIKE :needle
-				""".trimIndent(),
-			)
-			.param("needle", "%$needle%")
-			.query { rs, _ -> rs.getLong("cnt") }
-			.single()
-
-		val sample = jdbcClient
-			.sql(
-				"""
-				SELECT order_id
-				FROM order_events
-				WHERE payload LIKE :needle
-				ORDER BY created_at DESC
-				LIMIT 5
-				""".trimIndent(),
-			)
-			.param("needle", "%$needle%")
-			.query { rs, _ -> rs.getLong("order_id") }
-			.list()
-
-		val elapsedMs = (System.nanoTime() - started) / 1_000_000
-		return SlowReportRow(count, sample, elapsedMs)
-	}
 }
-
-data class SlowReportRow(
-	val matchingEvents: Long,
-	val sampleOrderIds: List<Long>,
-	val elapsedMs: Long,
-)

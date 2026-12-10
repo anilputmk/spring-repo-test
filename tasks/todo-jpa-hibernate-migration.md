@@ -83,15 +83,15 @@ Status: **Proposed — awaiting human approval**
 **Description:** Create the standard Spring Data JPA `OrderEventRepository` interface for `order_events`, migrate `OrderService.slowReport` to use `OrderEventRepository` inside `@Transactional(readOnly = true)` (moving `elapsedMs` measurement to `OrderService`), remove `countEventsMatching` and `SlowReportRow` from the legacy `OrderRepository`, and add `@DataJpaTest` coverage for event count and top-5 newest `orderId` projection.
 
 **Acceptance criteria:**
-- [ ] `OrderEventRepository` extends `JpaRepository<OrderEvent, Long>` with `countByPayloadContaining(needle: String): Long` and `findSampleOrderIdsByPayloadContaining(needle: String, pageable: Pageable): List<Long>`
-- [ ] `OrderService.slowReport` is `@Transactional(readOnly = true)`, measures `elapsedMs`, and returns `SlowReportResponse` using `OrderEventRepository` (top 5)
-- [ ] `countEventsMatching` and `SlowReportRow` are removed from `OrderRepository.kt`
-- [ ] `OrderEventRepositoryTest` (`@DataJpaTest`) verifies exact match counts, empty match case, and descending `createdAt` top-5 limit
+- [x] `OrderEventRepository` extends `JpaRepository<OrderEvent, Long>` with `countByPayloadContaining(needle: String): Long` and `findSampleOrderIdsByPayloadContaining(needle: String, pageable: Pageable): List<Long>`
+- [x] `OrderService.slowReport` is `@Transactional(readOnly = true)`, measures `elapsedMs`, and returns `SlowReportResponse` using `OrderEventRepository` (top 5)
+- [x] `countEventsMatching` and `SlowReportRow` are removed from `OrderRepository.kt`
+- [x] `OrderEventRepositoryTest` (`@DataJpaTest`) verifies exact match counts, empty match case, and descending `createdAt` top-5 limit
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
-- [ ] Git commit: atomic commit for Task 3 after green test run
+- [x] Tests pass: `./gradlew test`
+- [x] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
+- [x] Git commit: atomic commit for Task 3 after green test run
 
 **Dependencies:** Task 2
 

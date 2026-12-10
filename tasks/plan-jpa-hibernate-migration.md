@@ -59,7 +59,7 @@ Detailed acceptance criteria, verification commands, and commit steps are record
 - [x] Review before repository migration
 
 ### Phase 2: Standard Spring Data JPA Repositories & Service Layer
-- [ ] Task 3: Add `OrderEventRepository` (`JpaRepository`) and migrate `OrderService.slowReport` off `JdbcClient`
+- [x] Task 3: Add `OrderEventRepository` (`JpaRepository`) and migrate `OrderService.slowReport` off `JdbcClient`
 - [ ] Task 4: Convert `OrderRepository` to `JpaRepository<Order, Long>`, move metrics/transactions to `OrderService`, and remove legacy `Order` DTO
 
 ### Checkpoint 2: Repositories & Service

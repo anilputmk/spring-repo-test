@@ -68,7 +68,7 @@ Detailed acceptance criteria, verification commands, and commit steps are record
 - [x] Tasks 3 and 4 each landed as separate green git commits
 
 ### Phase 3: Integration Tests, Legacy SQL Cleanup & Live Postgres Load Verification
-- [ ] Task 5: Add `@SpringBootTest` + MockMvc integration tests for `/orders/{id}`, `/orders/reports/search`, and `orders.lookup.attempts` metric
+- [x] Task 5: Add `@SpringBootTest` + MockMvc integration tests for `/orders/{id}`, `/orders/reports/search`, and `orders.lookup.attempts` metric
 - [ ] Task 6: Cleanup legacy SQL scripts (`schema.sql`, `data.sql`, `schema-h2.sql`, `data-h2.sql`) and remove `spring.sql.init` config
 - [ ] Task 7: Verify fresh Docker Postgres (`max_connections=15`), Flyway V1+V2, endpoints, and `load/orders-lookup.py` p99/error gates; mark spec implemented
 

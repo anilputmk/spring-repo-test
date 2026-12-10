@@ -147,15 +147,15 @@ Status: **Proposed — awaiting human approval**
 **Description:** Expand `DemoApplicationTests` with MockMvc integration tests backed by H2 + Flyway V1 (and seeded via `OrderRepository` / `OrderEventRepository`) to verify the HTTP contract for `GET /orders/{id}` (200 and 404), `GET /orders/reports/search`, and `orders.lookup.attempts` Micrometer counter increments. Consolidate shared H2 test properties if helpful (`src/test/resources/application-test.yaml`).
 
 **Acceptance criteria:**
-- [ ] `GET /orders/{id}` returns HTTP 200 with exact JSON fields (`id`, `customerCode`, `status`, `totalCents`, `createdAt`)
-- [ ] `GET /orders/{id}` returns HTTP 404 when order does not exist
-- [ ] `GET /orders/reports/search?needle=...` returns HTTP 200 with `matchingEvents`, `sampleOrderIds`, and `elapsedMs`
-- [ ] `orders.lookup.attempts` counter in `MeterRegistry` increments on `GET /orders/{id}` requests
+- [x] `GET /orders/{id}` returns HTTP 200 with exact JSON fields (`id`, `customerCode`, `status`, `totalCents`, `createdAt`)
+- [x] `GET /orders/{id}` returns HTTP 404 when order does not exist
+- [x] `GET /orders/reports/search?needle=...` returns HTTP 200 with `matchingEvents`, `sampleOrderIds`, and `elapsedMs`
+- [x] `orders.lookup.attempts` counter in `MeterRegistry` increments on `GET /orders/{id}` requests
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Build succeeds: `./gradlew check`
-- [ ] Git commit: atomic commit for Task 5 after green test run
+- [x] Tests pass: `./gradlew test`
+- [x] Build succeeds: `./gradlew check`
+- [x] Git commit: atomic commit for Task 5 after green test run
 
 **Dependencies:** Task 4
 

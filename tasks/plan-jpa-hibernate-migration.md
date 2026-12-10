@@ -3,7 +3,7 @@
 Source spec: `spec/SPEC-jpa-hibernate-migration.md`  
 Related: `docs/PLATFORM_RULES.md`  
 Task list: `tasks/todo-jpa-hibernate-migration.md`  
-Status: **Proposed — awaiting human approval**
+Status: **Implemented (all 7 tasks & load verification complete)**
 
 ## Overview
 
@@ -70,13 +70,13 @@ Detailed acceptance criteria, verification commands, and commit steps are record
 ### Phase 3: Integration Tests, Legacy SQL Cleanup & Live Postgres Load Verification
 - [x] Task 5: Add `@SpringBootTest` + MockMvc integration tests for `/orders/{id}`, `/orders/reports/search`, and `orders.lookup.attempts` metric
 - [x] Task 6: Cleanup legacy SQL scripts (`schema.sql`, `data.sql`, `schema-h2.sql`, `data-h2.sql`) and remove `spring.sql.init` config
-- [ ] Task 7: Verify fresh Docker Postgres (`max_connections=15`), Flyway V1+V2, endpoints, and `load/orders-lookup.py` p99/error gates; mark spec implemented
+- [x] Task 7: Verify fresh Docker Postgres (`max_connections=15`), Flyway V1+V2, endpoints, and `load/orders-lookup.py` p99/error gates; mark spec implemented
 
 ### Checkpoint 3: Complete
-- [ ] All success criteria in `spec/SPEC-jpa-hibernate-migration.md` met
-- [ ] `./gradlew test` green without Docker (with all legacy SQL scripts removed)
-- [ ] `load/orders-lookup.py` passes against Postgres (`max_connections=15`) with p99 ≤ 500 ms and error rate ≤ 1%
-- [ ] Working tree clean (no generated load result JSON committed)
+- [x] All success criteria in `spec/SPEC-jpa-hibernate-migration.md` met
+- [x] `./gradlew test` green without Docker (with all legacy SQL scripts removed)
+- [x] `load/orders-lookup.py` passes against Postgres (`max_connections=15`) with p99 ≤ 500 ms and error rate ≤ 1%
+- [x] Working tree clean (no generated load result JSON committed)
 
 ## Risks and Mitigations
 

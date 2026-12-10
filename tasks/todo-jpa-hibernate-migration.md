@@ -2,7 +2,7 @@
 
 Source plan: `tasks/plan-jpa-hibernate-migration.md`  
 Source spec: `spec/SPEC-jpa-hibernate-migration.md`  
-Status: **Proposed — awaiting human approval**
+Status: **Implemented (all 7 tasks complete)**
 
 **Per-task discipline (required for every task):**
 1. Implement the task changes
@@ -198,16 +198,16 @@ Status: **Proposed — awaiting human approval**
 **Description:** Start a fresh Docker Postgres instance (`max_connections=15`), boot the app via `./gradlew bootRun`, verify Flyway V1 and V2 applied cleanly (`flyway_schema_history`, 500 orders, 20,000 events), smoke-test endpoints and `/actuator/prometheus`, run `python3 load/orders-lookup.py`, and confirm all `PLATFORM_RULES.md` budgets pass. Mark `spec/SPEC-jpa-hibernate-migration.md` as `implemented` (and clean up any temporary load JSON).
 
 **Acceptance criteria:**
-- [ ] `SHOW max_connections;` returns `15` (`ops/docker-compose.yml` unchanged)
-- [ ] `flyway_schema_history` shows V1 and V2 applied with `success = true`
-- [ ] `GET /orders/1` and `GET /orders/reports/search?needle=event-1` return valid 200 JSON responses; `/actuator/prometheus` exposes `orders_lookup_attempts_total`
-- [ ] `python3 load/orders-lookup.py` exits 0 with `p99 <= 500ms` and `error_rate <= 1%`
-- [ ] `spec/SPEC-jpa-hibernate-migration.md` updated to `Status: implemented` and no generated load JSON left untracked/committed
+- [x] `SHOW max_connections;` returns `15` (`ops/docker-compose.yml` unchanged)
+- [x] `flyway_schema_history` shows V1 and V2 applied with `success = true`
+- [x] `GET /orders/1` and `GET /orders/reports/search?needle=event-1` return valid 200 JSON responses; `/actuator/prometheus` exposes `orders_lookup_attempts_total`
+- [x] `python3 load/orders-lookup.py` exits 0 with `p99 <= 500ms` and `error_rate <= 1%`
+- [x] `spec/SPEC-jpa-hibernate-migration.md` updated to `Status: implemented` and no generated load JSON left untracked/committed
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Manual check: Postgres `psql` queries + `curl` smoke checks + `python3 load/orders-lookup.py` exit 0
-- [ ] Git commit: commit spec/task status closure if modified
+- [x] Tests pass: `./gradlew test`
+- [x] Manual check: Postgres `psql` queries + `curl` smoke checks + `python3 load/orders-lookup.py` exit 0
+- [x] Git commit: commit spec/task status closure if modified
 
 **Dependencies:** Task 6
 
@@ -222,7 +222,7 @@ Status: **Proposed — awaiting human approval**
 
 ## Checkpoint 3: Complete
 
-- [ ] All 7 Success Criteria in `spec/SPEC-jpa-hibernate-migration.md` verified
-- [ ] `./gradlew test` exits 0 without Docker (with all legacy SQL scripts removed)
-- [ ] Live Postgres load gate PASS (`p99 <= 500ms`, `error_rate <= 1%`, `max_connections=15`)
-- [ ] Clean git history with 1 atomic commit per task
+- [x] All 7 Success Criteria in `spec/SPEC-jpa-hibernate-migration.md` verified
+- [x] `./gradlew test` exits 0 without Docker (with all legacy SQL scripts removed)
+- [x] Live Postgres load gate PASS (`p99 <= 500ms`, `error_rate <= 1%`, `max_connections=15`)
+- [x] Clean git history with 1 atomic commit per task

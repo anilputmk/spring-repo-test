@@ -1,6 +1,6 @@
 # Spec: Spring Data JPA, Hibernate & Flyway Migration — V1
 
-Status: proposed  
+Status: implemented  
 Related: `spec/SPEC.md`, `docs/PLATFORM_RULES.md`
 
 ## Objective

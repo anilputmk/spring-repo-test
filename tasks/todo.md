@@ -186,5 +186,5 @@ Status: **Cycle A complete** (implemented 2026-12-06)
 ## Deferred (do not execute under this todo)
 
 - [ ] Cycle B: Studio idea field polish using real baseline numbers
-- [ ] Cycle C: Diagnose + fix p99 on camera / post-approval
+- [ ] Cycle C: Diagnose + fix p99 → moved to `tasks/todo-cycle-c-fix.md` (awaiting approval)
 - [ ] Cycle D: Chain Task 2 (idempotency) / Task 3 (CI gate)

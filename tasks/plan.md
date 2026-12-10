@@ -14,7 +14,7 @@ Finish preparing **Input 1**: a flawed Spring Kotlin Orders API that compiles, h
 |---|---|---|
 | **A. Input-1 prep** | Before Studio approval / recording | **Yes — detailed tasks** |
 | **B. Studio idea text polish** | After baseline proof exists | Index only |
-| **C. Dawn Task 1 recording work** (diagnose + fix on camera) | After idea approved | Deferred — separate plan later |
+| **C. Dawn Task 1 recording work** (diagnose + fix) | After idea / your approval | See `tasks/plan-cycle-c-fix.md` + `tasks/todo-cycle-c-fix.md` |
 | **D. Chain Task 2 / Task 3** | After Task 1 output | Deferred — separate plans later |
 
 ## Architecture Decisions

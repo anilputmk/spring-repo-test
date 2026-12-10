@@ -35,12 +35,6 @@ management:
     health:
       show-details: always
 
-# Inherited "resilience" defaults — these are part of the brownfield problem under load.
-orders:
-  retry:
-    max-attempts: 8
-    delay-ms: 25
-
 logging:
   level:
     com.example.test.demo: INFO

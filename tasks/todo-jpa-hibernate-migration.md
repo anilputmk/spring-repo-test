@@ -172,15 +172,15 @@ Status: **Proposed — awaiting human approval**
 **Description:** Now that the entire Hibernate/JPA migration and integration test suite are complete and green, delete all four legacy SQL files (`src/main/resources/schema.sql`, `src/main/resources/data.sql`, `src/test/resources/schema-h2.sql`, `src/test/resources/data-h2.sql`), remove the obsolete `spring.sql.init` block from `application.yaml` (and any `spring.sql.init.mode` test overrides), and re-verify the full test suite passes cleanly with zero reliance on legacy SQL.
 
 **Acceptance criteria:**
-- [ ] `src/main/resources/schema.sql`, `src/main/resources/data.sql`, `src/test/resources/schema-h2.sql`, and `src/test/resources/data-h2.sql` are deleted
-- [ ] No references to `schema.sql`, `data.sql`, `schema-h2.sql`, `data-h2.sql`, or `spring.sql.init` remain in `src/`
-- [ ] `./gradlew check` passes cleanly using only Flyway migrations and JPA/Hibernate
+- [x] `src/main/resources/schema.sql`, `src/main/resources/data.sql`, `src/test/resources/schema-h2.sql`, and `src/test/resources/data-h2.sql` are deleted
+- [x] No references to `schema.sql`, `data.sql`, `schema-h2.sql`, `data-h2.sql`, or `spring.sql.init` remain in `src/`
+- [x] `./gradlew check` passes cleanly using only Flyway migrations and JPA/Hibernate
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Build succeeds: `./gradlew check`
-- [ ] Manual check: grep confirms zero references to legacy SQL scripts or `spring.sql.init` in `src/`
-- [ ] Git commit: atomic commit for Task 6 after green test run
+- [x] Tests pass: `./gradlew test`
+- [x] Build succeeds: `./gradlew check`
+- [x] Manual check: grep confirms zero references to legacy SQL scripts or `spring.sql.init` in `src/`
+- [x] Git commit: atomic commit for Task 6 after green test run
 
 **Dependencies:** Task 5
 

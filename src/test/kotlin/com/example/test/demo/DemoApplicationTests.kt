@@ -49,7 +49,6 @@ class DemoApplicationTests {
 			registry.add("spring.datasource.password") { "" }
 			registry.add("spring.datasource.driver-class-name") { "org.h2.Driver" }
 			registry.add("spring.flyway.locations") { "classpath:db/migration" }
-			registry.add("spring.sql.init.mode") { "never" }
 			registry.add("spring.datasource.hikari.maximum-pool-size") { "5" }
 			registry.add("spring.datasource.hikari.connection-timeout") { "5000" }
 		}

@@ -26,7 +26,6 @@ class OrderEntityMappingTest {
 			registry.add("spring.datasource.password") { "" }
 			registry.add("spring.datasource.driver-class-name") { "org.h2.Driver" }
 			registry.add("spring.flyway.locations") { "classpath:db/migration" }
-			registry.add("spring.sql.init.mode") { "never" }
 		}
 	}
 

@@ -50,7 +50,7 @@ Task 7: Live Docker Postgres (max_connections=15) + Flyway V1/V2 + load/orders-l
 Detailed acceptance criteria, verification commands, and commit steps are recorded in `tasks/todo-jpa-hibernate-migration.md`.
 
 ### Phase 1: Foundation (Flyway + JPA/Hibernate Entities)
-- [ ] Task 1: Add Flyway migrations (`V1` schema + `V2` seed) and disable `spring.sql.init` (legacy SQL retained until cleanup)
+- [x] Task 1: Add Flyway migrations (`V1` schema + `V2` seed) and disable `spring.sql.init` (legacy SQL retained until cleanup)
 - [ ] Task 2: Switch starter to Spring Data JPA / Hibernate, configure Kotlin JPA/allOpen, and add `Order` & `OrderEvent` entities
 
 ### Checkpoint 1: Foundation

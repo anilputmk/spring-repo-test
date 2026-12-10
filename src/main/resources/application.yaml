@@ -14,11 +14,12 @@ spring:
       # Hikari enforces a minimum of 250ms; keep it at the floor so acquire fails fast under load.
       connection-timeout: 250
       pool-name: orders-hikari
+  flyway:
+    enabled: true
+    locations: classpath:db/migration,classpath:db/seed
   sql:
     init:
-      mode: always
-      schema-locations: classpath:schema.sql
-      data-locations: classpath:data.sql
+      mode: never
 
 server:
   port: 8080

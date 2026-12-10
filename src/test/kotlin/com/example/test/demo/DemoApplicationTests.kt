@@ -1,18 +1,22 @@
 package com.example.test.demo
 
 import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
-import org.springframework.test.context.jdbc.Sql
+import kotlin.test.assertEquals
 
 /**
- * Context loads against H2 so unit CI stays green without Docker.
+ * Context loads against H2 with Flyway V1 schema migration so unit CI stays green without Docker.
  * The p99 regression only appears under the Postgres + k6/python load profile.
  */
 @SpringBootTest
-@Sql(scripts = ["/schema-h2.sql", "/data-h2.sql"])
 class DemoApplicationTests {
+	@Autowired
+	lateinit var jdbcClient: JdbcClient
+
 	companion object {
 		@JvmStatic
 		@DynamicPropertySource
@@ -21,6 +25,7 @@ class DemoApplicationTests {
 			registry.add("spring.datasource.username") { "sa" }
 			registry.add("spring.datasource.password") { "" }
 			registry.add("spring.datasource.driver-class-name") { "org.h2.Driver" }
+			registry.add("spring.flyway.locations") { "classpath:db/migration" }
 			registry.add("spring.sql.init.mode") { "never" }
 			registry.add("spring.datasource.hikari.maximum-pool-size") { "5" }
 			registry.add("spring.datasource.hikari.connection-timeout") { "5000" }
@@ -28,7 +33,11 @@ class DemoApplicationTests {
 	}
 
 	@Test
-	fun contextLoads() {
-		// green on a quiet single-thread context — does not catch load-only failure
+	fun contextLoadsAndFlywayAppliesV1Schema() {
+		val appliedV1 = jdbcClient
+			.sql("SELECT COUNT(*) FROM \"flyway_schema_history\" WHERE \"version\" = '1' AND \"success\" = TRUE")
+			.query(Long::class.java)
+			.single()
+		assertEquals(1L, appliedV1)
 	}
 }

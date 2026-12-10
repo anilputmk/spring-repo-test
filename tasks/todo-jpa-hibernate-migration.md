@@ -17,17 +17,17 @@ Status: **Proposed — awaiting human approval**
 **Description:** Add Flyway (`spring-boot-starter-flyway` + `flyway-database-postgresql`) to `build.gradle.kts`, create portable SQL DDL in `db/migration/V1__create_orders_and_order_events.sql` and Postgres seed data in `db/seed/V2__seed_orders_and_order_events.sql`, configure `spring.flyway` in `application.yaml` with `spring.sql.init.mode: never` (so legacy SQL files are not executed while kept on disk until Task 6), and update `DemoApplicationTests` so H2 runs Flyway V1 and verifies the migrated tables exist.
 
 **Acceptance criteria:**
-- [ ] `build.gradle.kts` includes Flyway starter and PostgreSQL Flyway module
-- [ ] `db/migration/V1__create_orders_and_order_events.sql` creates `orders` and `order_events` using SQL compatible with both PostgreSQL 16 and H2 (`MODE=PostgreSQL`) with no `DROP TABLE`
-- [ ] `db/seed/V2__seed_orders_and_order_events.sql` seeds 500 orders and 20,000 events and advances the `orders` identity sequence (`pg_get_serial_sequence`)
-- [ ] `application.yaml` sets `spring.sql.init.mode: never` and `spring.flyway.locations: classpath:db/migration,classpath:db/seed`
-- [ ] `DemoApplicationTests` overrides `spring.flyway.locations` to `classpath:db/migration` on H2, removes `@Sql`, and asserts Flyway V1 applied cleanly
-- [ ] Legacy SQL files remain untouched on disk until cleanup in Task 6
+- [x] `build.gradle.kts` includes Flyway starter and PostgreSQL Flyway module
+- [x] `db/migration/V1__create_orders_and_order_events.sql` creates `orders` and `order_events` using SQL compatible with both PostgreSQL 16 and H2 (`MODE=PostgreSQL`) with no `DROP TABLE`
+- [x] `db/seed/V2__seed_orders_and_order_events.sql` seeds 500 orders and 20,000 events and advances the `orders` identity sequence (`pg_get_serial_sequence`)
+- [x] `application.yaml` sets `spring.sql.init.mode: never` and `spring.flyway.locations: classpath:db/migration,classpath:db/seed`
+- [x] `DemoApplicationTests` overrides `spring.flyway.locations` to `classpath:db/migration` on H2, removes `@Sql`, and asserts Flyway V1 applied cleanly
+- [x] Legacy SQL files remain untouched on disk until cleanup in Task 6
 
 **Verification:**
-- [ ] Tests pass: `./gradlew test`
-- [ ] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
-- [ ] Git commit: atomic commit for Task 1 after green test run
+- [x] Tests pass: `./gradlew test`
+- [x] Build succeeds: `./gradlew compileKotlin compileTestKotlin`
+- [x] Git commit: atomic commit for Task 1 after green test run
 
 **Dependencies:** None
 
